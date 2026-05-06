@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assam Ward-Level Recruitment Strategy · Research Workbench</title>
+<style>
+:root {
+  --bg: #faf7f2;
+  --bg-alt: #f3ede3;
+  --ink: #1a1814;
+  --ink-soft: #4a4640;
+  --ink-mute: #7a746a;
+  --accent: #8b3a1f;
+  --accent-soft: #c97a4f;
+  --line: #d9d0c2;
+  --card: #ffffff;
+  --highlight: #f4e7d3;
+  --muga: #b8884a;
+  --verified: #3a6035;
+  --proxy: #b8884a;
+  --inferred: #a04020;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Georgia', 'Iowan Old Style', serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  font-size: 17px;
+}
+.sans { font-family: -apple-system, 'Inter', 'Helvetica Neue', sans-serif; }
+
+/* ---------- Layout ---------- */
+.shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 260px;
+  position: fixed;
+  top: 0; left: 0;
+  height: 100vh;
+  background: var(--ink);
+  color: var(--bg);
+  padding: 28px 24px;
+  overflow-y: auto;
+  font-family: -apple-system, 'Inter', sans-serif;
+}
+.sidebar h1 {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 400;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.sidebar .sub {
+  font-size: 11px;
+  color: #a89e8e;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+/* Mode toggle */
+.mode-toggle {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.08);
+  padding: 4px;
+  border-radius: 6px;
+  margin-bottom: 28px;
+}
+.mode-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: #a89e8e;
+  padding: 8px 4px;
+  font-size: 11px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: inherit;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.mode-btn:hover { color: var(--bg); }
+.mode-btn.active { background: var(--accent); color: var(--bg); }
+
+.nav-section-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #6e6558;
+  margin: 18px 0 8px;
+  padding-left: 12px;
+}
+
+.nav { list-style: none; }
+.nav li { margin-bottom: 1px; }
+.nav a {
+  display: block;
+  padding: 8px 12px;
+  color: #c9bfae;
+  text-decoration: none;
+  font-size: 13px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s;
+  border-radius: 0 4px 4px 0;
+}
+.nav a:hover { color: var(--bg); background: rgba(255,255,255,0.05); }
+.nav a.active {
+  color: var(--bg);
+  border-left-color: var(--accent-soft);
+  background: rgba(255,255,255,0.06);
+}
+.nav .step-num {
+  display: inline-block;
+  width: 22px;
+  color: var(--accent-soft);
+  font-weight: 600;
+}
+.nav .tool-icon { display: inline-block; width: 22px; }
+
+.main {
+  margin-left: 260px;
+  flex: 1;
+  max-width: 980px;
+  padding: 56px 60px 120px;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 40px;
+  margin-bottom: 48px;
+}
+.hero .tag {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: 40px;
+  line-height: 1.15;
+  font-weight: 400;
+  margin-bottom: 18px;
+  letter-spacing: -0.01em;
+}
+.hero .lede {
+  font-size: 18px;
+  color: var(--ink-soft);
+  max-width: 660px;
+  font-style: italic;
+}
+
+.meta-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+.meta-item .label {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 6px;
+}
+.meta-item .value { font-size: 15px; color: var(--ink); }
+
+/* ---------- Sections ---------- */
+section {
+  margin-bottom: 64px;
+  scroll-margin-top: 24px;
+}
+
+.step-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.step-header .num {
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  font-weight: 600;
+}
+.step-header h2 {
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.intro-text {
+  color: var(--ink-soft);
+  margin-bottom: 24px;
+  max-width: 700px;
+}
+
+/* ---------- EVIDENCE LAYER ---------- */
+.confidence-key {
+  display: flex;
+  gap: 18px;
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  margin: 20px 0 28px;
+  padding: 14px 18px;
+  background: var(--bg-alt);
+  border-radius: 6px;
+  flex-wrap: wrap;
+}
+.confidence-key .item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-soft);
+}
+.confidence-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.confidence-dot.verified { background: var(--verified); }
+.confidence-dot.proxy { background: var(--proxy); }
+.confidence-dot.inferred { background: var(--inferred); }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 24px 0;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--verified);
+  padding: 18px 20px;
+  border-radius: 6px;
+  position: relative;
+}
+.stat-card.proxy { border-left-color: var(--proxy); }
+.stat-card.inferred { border-left-color: var(--inferred); }
+.stat-card .conf-tag {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-family: -apple-system, sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+.stat-card .number {
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.stat-card .number .unit {
+  font-size: 16px;
+  color: var(--ink-mute);
+}
+.stat-card .label {
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-bottom: 10px;
+}
+.stat-card .source {
+  font-size: 11px;
+  color: var(--ink-mute);
+  font-style: italic;
+}
+
+/* Evidence drawer (inline) */
+.evidence-drawer {
+  margin: 20px 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  overflow: hidden;
+}
+.evidence-drawer summary {
+  padding: 14px 20px;
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  cursor: pointer;
+  background: var(--highlight);
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+.evidence-drawer summary::-webkit-details-marker { display: none; }
+.evidence-drawer summary::after {
+  content: '+';
+  font-size: 18px;
+  font-family: serif;
+}
+.evidence-drawer[open] summary::after { content: '−'; }
+.evidence-drawer .body {
+  padding: 22px 24px;
+  border-top: 1px solid var(--line);
+}
+.evidence-drawer .body p { margin-bottom: 10px; color: var(--ink-soft); font-size: 15px; }
+.evidence-drawer .body ul { margin-left: 18px; color: var(--ink-soft); font-size: 14px; }
+.evidence-drawer .body li { margin-bottom: 4px; }
+
+/* Chart container */
+.chart-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 24px;
+  margin: 24px 0;
+}
+.chart-card h4 {
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.chart-card .chart-sub {
+  font-size: 12px;
+  color: var(--ink-mute);
+  font-family: -apple-system, sans-serif;
+  margin-bottom: 16px;
+}
+
+/* Bar chart */
+.bar-chart .row {
+  display: grid;
+  grid-template-columns: 180px 1fr 60px;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+}
+.bar-chart .label-cell { color: var(--ink-soft); }
+.bar-chart .bar-track {
+  height: 22px;
+  background: var(--bg-alt);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+.bar-chart .bar-fill {
+  height: 100%;
+  background: var(--accent-soft);
+  transition: width 1s ease-out;
+  border-radius: 3px;
+}
+.bar-chart .bar-fill.low { background: var(--inferred); }
+.bar-chart .bar-fill.mid { background: var(--muga); }
+.bar-chart .bar-fill.high { background: var(--verified); }
+.bar-chart .value-cell {
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.chart-note {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--bg-alt);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-family: -apple-system, sans-serif;
+  line-height: 1.5;
+}
+.chart-note strong { color: var(--ink); }
+
+/* ---------- Segment Cards ---------- */
+.segment-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.segment-tab {
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+  padding: 11px 16px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--ink-mute);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.2s;
+}
+.segment-tab:hover { color: var(--ink); }
+.segment-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.segment-panel { display: none; animation: fade 0.3s; }
+.segment-panel.active { display: block; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.segment-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px;
+  margin-bottom: 14px;
+}
+.segment-card .priority {
+  display: inline-block;
+  font-family: -apple-system, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--accent);
+  background: var(--highlight);
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.segment-card h3 { font-size: 22px; font-weight: 400; margin-bottom: 8px; }
+.segment-card .descriptor { color: var(--ink-soft); font-style: italic; margin-bottom: 22px; }
+
+.attr-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 28px;
+  padding: 18px;
+  background: var(--bg-alt);
+  border-radius: 6px;
+}
+.attr .label {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 4px;
+}
+.attr .value { font-size: 14px; color: var(--ink); }
+
+/* ---------- Insight Blocks ---------- */
+.insight-block {
+  margin-top: 20px;
+  padding: 22px;
+  border-left: 3px solid var(--muga);
+  background: rgba(184, 136, 74, 0.06);
+  border-radius: 0 6px 6px 0;
+}
+.insight-block h4 {
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.insight-block p { color: var(--ink-soft); }
+
+.dual-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+.dual-list .col { padding: 18px; border-radius: 6px; }
+.dual-list .reject { background: #faeae3; border: 1px solid #e8c4b3; }
+.dual-list .trust { background: #e8efe6; border: 1px solid #c0d0bc; }
+.dual-list h4 {
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.dual-list .reject h4 { color: #a04020; }
+.dual-list .trust h4 { color: #3a6035; }
+.dual-list ul { list-style: none; }
+.dual-list li {
+  padding: 5px 0;
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding-left: 18px;
+  position: relative;
+}
+.dual-list .reject li::before { content: "−"; position: absolute; left: 0; color: #a04020; font-weight: 600; }
+.dual-list .trust li::before { content: "+"; position: absolute; left: 0; color: #3a6035; font-weight: 600; }
+
+/* ---------- Pillars ---------- */
+.narrative-callout {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 32px 36px;
+  border-radius: 8px;
+  margin-bottom: 28px;
+}
+.narrative-callout .label {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--accent-soft);
+  margin-bottom: 12px;
+}
+.narrative-callout .quote { font-size: 21px; line-height: 1.4; font-style: italic; }
+
+.pillars { display: grid; gap: 10px; }
+.pillar {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+.pillar:hover { border-color: var(--accent-soft); }
+.pillar-head {
+  padding: 16px 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  user-select: none;
+}
+.pillar-num {
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  min-width: 30px;
+}
+.pillar-title { flex: 1; font-size: 17px; }
+.pillar-toggle {
+  font-family: -apple-system, sans-serif;
+  font-size: 20px;
+  color: var(--ink-mute);
+  transition: transform 0.2s;
+}
+.pillar.open .pillar-toggle { transform: rotate(45deg); }
+.pillar-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  padding: 0 22px;
+}
+.pillar.open .pillar-body { max-height: 500px; padding: 4px 22px 22px; }
+.pillar-body h5 {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin: 12px 0 6px;
+}
+.pillar-body p { color: var(--ink-soft); font-size: 15px; }
+
+/* ---------- Risks ---------- */
+.risk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.risk {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 20px;
+}
+.risk .icon {
+  font-family: Georgia, serif;
+  color: var(--accent);
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+.risk h4 { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+.risk ul { list-style: none; }
+.risk li {
+  font-size: 14px;
+  color: var(--ink-soft);
+  padding: 4px 0 4px 16px;
+  position: relative;
+}
+.risk li::before {
+  content: "·";
+  position: absolute;
+  left: 4px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* ---------- Architecture Table ---------- */
+.arch-table {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.arch-row {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  border-bottom: 1px solid var(--line);
+}
+.arch-row:last-child { border-bottom: none; }
+.arch-row .key {
+  background: var(--bg-alt);
+  padding: 14px 18px;
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+}
+.arch-row .val { padding: 14px 18px; font-size: 15px; color: var(--ink); }
+
+.final-callout {
+  margin-top: 36px;
+  padding: 30px;
+  background: var(--highlight);
+  border-radius: 8px;
+  border-left: 4px solid var(--accent);
+}
+.final-callout .label {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.final-callout p { font-size: 17px; line-height: 1.5; color: var(--ink); }
+
+.prose p { margin-bottom: 14px; color: var(--ink-soft); }
+.prose strong { color: var(--ink); font-weight: 600; }
+
+.platform-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.platform-row:last-child { border-bottom: none; }
+.platform-row .pname {
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  font-weight: 600;
+  padding-top: 2px;
+}
+.platform-row .pval { color: var(--ink-soft); font-size: 14px; }
+
+.note-box {
+  background: #fff8e8;
+  border: 1px solid #e8d49a;
+  padding: 16px 20px;
+  border-radius: 6px;
+  margin-top: 18px;
+  font-size: 14px;
+  color: var(--ink-soft);
+}
+.note-box strong {
+  color: var(--ink);
+  display: block;
+  margin-bottom: 4px;
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+.lang-card {
+  padding: 18px;
+  border-radius: 6px;
+  text-align: center;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.lang-card .verdict {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.lang-card.yes .verdict { color: #3a6035; }
+.lang-card.no .verdict { color: #a04020; }
+.lang-card.maybe .verdict { color: var(--muga); }
+.lang-card .signal { font-size: 22px; margin-bottom: 6px; font-style: italic; }
+.lang-card .desc { font-size: 13px; color: var(--ink-soft); }
+
+/* ============================================ */
+/* PERSONA BUILDER                              */
+/* ============================================ */
+.tool-intro {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 24px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+.tool-intro h3 {
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+.tool-intro p { color: var(--ink-soft); font-size: 15px; }
+
+.persona-builder {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.attr-kit {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 20px;
+}
+.attr-kit h4 {
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.attr-category {
+  margin-bottom: 20px;
+}
+.attr-category .cat-label {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+}
+
+.attr-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.attr-pill {
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+  padding: 7px 12px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  cursor: grab;
+  user-select: none;
+  transition: all 0.15s;
+  color: var(--ink-soft);
+}
+.attr-pill:hover {
+  background: var(--highlight);
+  border-color: var(--accent-soft);
+  color: var(--ink);
+}
+.attr-pill.dragging { opacity: 0.4; }
+.attr-pill.in-canvas {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.persona-canvas {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 22px;
+  position: sticky;
+  top: 20px;
+  height: fit-content;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+}
+.persona-canvas h4 {
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.persona-name-input {
+  width: 100%;
+  border: none;
+  background: none;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  padding: 4px 0 8px;
+  border-bottom: 1px solid var(--line);
+  outline: none;
+  color: var(--ink);
+}
+.persona-name-input::placeholder { color: var(--ink-mute); font-style: italic; }
+
+.drop-zone {
+  margin-top: 16px;
+  min-height: 80px;
+  border: 2px dashed var(--line);
+  border-radius: 6px;
+  padding: 14px;
+  transition: all 0.2s;
+}
+.drop-zone.drag-over {
+  border-color: var(--accent);
+  background: var(--highlight);
+}
+.drop-zone .placeholder {
+  text-align: center;
+  color: var(--ink-mute);
+  font-size: 13px;
+  font-family: -apple-system, sans-serif;
+  font-style: italic;
+  padding: 12px;
+}
+.drop-zone .group {
+  margin-bottom: 12px;
+}
+.drop-zone .group:last-child { margin-bottom: 0; }
+.drop-zone .group-label {
+  font-family: -apple-system, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 6px;
+}
+.drop-zone .pill {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--bg);
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  padding: 4px 10px 4px 12px;
+  border-radius: 12px;
+  margin: 3px 4px 3px 0;
+  position: relative;
+}
+.drop-zone .pill .x {
+  margin-left: 6px;
+  cursor: pointer;
+  opacity: 0.7;
+}
+.drop-zone .pill .x:hover { opacity: 1; }
+
+.persona-output {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.persona-output h5 {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+  margin-top: 14px;
+}
+.persona-output h5:first-child { margin-top: 0; }
+.persona-output p {
+  font-size: 14px;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  font-style: italic;
+}
+.persona-output ul { list-style: none; }
+.persona-output li {
+  font-size: 13px;
+  color: var(--ink-soft);
+  padding: 3px 0 3px 14px;
+  position: relative;
+  font-family: -apple-system, sans-serif;
+}
+.persona-output li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 18px;
+}
+.btn {
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  background: var(--bg-alt);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+}
+.btn:hover { background: var(--highlight); border-color: var(--accent-soft); }
+.btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.btn.primary:hover { background: #6f2e16; }
+
+/* ============================================ */
+/* ARCHETYPE IDENTIFIER                         */
+/* ============================================ */
+.archetype-tool {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 30px;
+  margin-top: 20px;
+}
+
+.arch-progress {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 24px;
+}
+.arch-progress .seg {
+  flex: 1;
+  height: 4px;
+  background: var(--bg-alt);
+  border-radius: 2px;
+  transition: background 0.3s;
+}
+.arch-progress .seg.done { background: var(--accent); }
+
+.arch-question {
+  margin-bottom: 28px;
+}
+.arch-q-num {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ink-mute);
+  margin-bottom: 8px;
+}
+.arch-q-text {
+  font-size: 22px;
+  font-weight: 400;
+  margin-bottom: 22px;
+  line-height: 1.35;
+}
+
+.arch-options {
+  display: grid;
+  gap: 10px;
+}
+.arch-option {
+  padding: 16px 20px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  color: var(--ink);
+  text-align: left;
+  transition: all 0.15s;
+}
+.arch-option:hover {
+  background: var(--highlight);
+  border-color: var(--accent-soft);
+  transform: translateX(2px);
+}
+
+.arch-controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 22px;
+  font-family: -apple-system, sans-serif;
+  font-size: 13px;
+  color: var(--ink-mute);
+}
+.arch-controls a {
+  color: var(--accent);
+  cursor: pointer;
+  text-decoration: none;
+}
+.arch-controls a:hover { text-decoration: underline; }
+
+.arch-result { display: none; }
+.arch-result.show { display: block; animation: fade 0.4s; }
+
+.arch-result-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.arch-result-header .label {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.arch-result-header h3 {
+  font-size: 36px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.arch-result-header .subtitle {
+  font-style: italic;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+.arch-spectrum {
+  margin: 24px 0;
+}
+.arch-spectrum-row {
+  display: grid;
+  grid-template-columns: 130px 1fr 60px;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 8px;
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+}
+.arch-spectrum-label { color: var(--ink-soft); }
+.arch-spectrum-bar {
+  height: 8px;
+  background: var(--bg-alt);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.arch-spectrum-fill {
+  height: 100%;
+  background: var(--accent-soft);
+  border-radius: 4px;
+  transition: width 0.6s ease;
+}
+.arch-spectrum-fill.winner { background: var(--accent); }
+.arch-spectrum-value { text-align: right; font-weight: 600; color: var(--ink); }
+
+.arch-result-block {
+  margin-top: 22px;
+  padding: 22px;
+  background: var(--bg-alt);
+  border-radius: 6px;
+}
+.arch-result-block h5 {
+  font-family: -apple-system, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.arch-result-block p { color: var(--ink-soft); margin-bottom: 8px; }
+.arch-result-block ul { margin-left: 20px; color: var(--ink-soft); }
+.arch-result-block li { margin-bottom: 4px; font-size: 14px; }
+
+.arch-copy-sample {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 22px 26px;
+  border-radius: 6px;
+  margin-top: 14px;
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+/* ---------- Tools view toggle ---------- */
+.read-only .tools-section { display: none; }
+.tools-only .read-section { display: none; }
+.diagnose-only .non-diagnose { display: none; }
+
+footer {
+  margin-top: 80px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  font-family: -apple-system, sans-serif;
+  font-size: 12px;
+  color: var(--ink-mute);
+  display: flex;
+  justify-content: space-between;
+}
+
+@media (max-width: 1100px) {
+  .persona-builder { grid-template-columns: 1fr; }
+  .persona-canvas { position: static; max-height: none; }
+}
+@media (max-width: 900px) {
+  .sidebar { width: 100%; height: auto; position: relative; }
+  .main { margin-left: 0; padding: 28px 20px; }
+  .meta-strip, .stat-grid, .lang-grid, .risk-grid, .dual-list, .attr-grid { grid-template-columns: 1fr; }
+  .arch-row { grid-template-columns: 1fr; }
+  .arch-row .key { padding: 10px 16px; }
+  .hero h1 { font-size: 30px; }
+  .bar-chart .row { grid-template-columns: 120px 1fr 50px; font-size: 12px; }
+}
+</style>
+</head>
+<body class="mode-read">
+
+<div class="shell">
+
+<aside class="sidebar">
+  <h1>Assam Ward-Level<br>Recruitment Strategy</h1>
+  <div class="sub">Research Workbench · v2</div>
+
+  <div class="mode-toggle">
+    <button class="mode-btn active" data-mode="read">Read</button>
+    <button class="mode-btn" data-mode="tools">Build</button>
+    <button class="mode-btn" data-mode="all">All</button>
+  </div>
+
+  <div class="nav-section-label">Strategy</div>
+  <ul class="nav">
+    <li><a href="#overview" class="active"><span class="step-num">·</span>Overview</a></li>
+    <li><a href="#evidence"><span class="step-num">·</span>Evidence Base</a></li>
+    <li><a href="#step1"><span class="step-num">01</span>Target Segments</a></li>
+    <li><a href="#step2"><span class="step-num">02</span>Psychology</a></li>
+    <li><a href="#step3"><span class="step-num">03</span>Media Habits</a></li>
+    <li><a href="#step4"><span class="step-num">04</span>Language</a></li>
+    <li><a href="#step5"><span class="step-num">05</span>Messaging</a></li>
+    <li><a href="#step6"><span class="step-num">06</span>Creative</a></li>
+    <li><a href="#step7"><span class="step-num">07</span>Risks</a></li>
+    <li><a href="#step8"><span class="step-num">08</span>Architecture</a></li>
+  </ul>
+
+  <div class="nav-section-label">Tools</div>
+  <ul class="nav">
+    <li><a href="#persona-builder"><span class="tool-icon">◆</span>Persona Builder</a></li>
+    <li><a href="#archetype-tool"><span class="tool-icon">◇</span>Archetype Identifier</a></li>
+  </ul>
+</aside>
+
+<main class="main">
+
+<!-- ===== HERO ===== -->
+<section class="hero read-section" id="overview">
+  <div class="tag">Research Workbench · v2 · Confidential</div>
+  <h1>Recruiting the people who've been<br>watching from the sidelines.</h1>
+  <p class="lede">A targeted, English-language recruitment strategy for educated Assamese to enter ward-level politics — designed for credibility, not virality. Now with evidence layer and working tools.</p>
+
+  <div class="meta-strip">
+    <div class="meta-item"><div class="label">Geography</div><div class="value">Assam · Ward-level</div></div>
+    <div class="meta-item"><div class="label">Audience</div><div class="value">Educated, currently disengaged</div></div>
+    <div class="meta-item"><div class="label">Language</div><div class="value">English (with cultural rooting)</div></div>
+    <div class="meta-item"><div class="label">Tone</div><div class="value">Intelligent, non-populist</div></div>
+  </div>
+</section>
+
+<!-- ===== EVIDENCE BASE ===== -->
+<section class="read-section" id="evidence">
+  <div class="step-header">
+    <div class="num">EVIDENCE BASE</div>
+    <h2>What the data actually says</h2>
+  </div>
+  <p class="intro-text">The research foundation under the strategy. Every claim that follows is anchored to one of three confidence levels.</p>
+
+  <div class="confidence-key">
+    <div class="item"><span class="confidence-dot verified"></span><strong>Verified</strong> · Census, ECI, NSS, government data</div>
+    <div class="item"><span class="confidence-dot proxy"></span><strong>Regional Proxy</strong> · Northeast or India-urban data applied to Assam</div>
+    <div class="item"><span class="confidence-dot inferred"></span><strong>Strategic Inference</strong> · Logical extrapolation, not measured</div>
+  </div>
+
+  <h3 style="font-size: 18px; font-weight: 400; margin: 30px 0 14px;">The political opportunity</h3>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="conf-tag">Verified · ECI 2026</div>
+      <div class="number">72.4<span class="unit">%</span></div>
+      <div class="label">Voter turnout in New Guwahati ward</div>
+      <div class="source">Lowest in the state — 24 points below rural peak</div>
+    </div>
+    <div class="stat-card">
+      <div class="conf-tag">Verified · ECI 2026</div>
+      <div class="number">75.0<span class="unit">%</span></div>
+      <div class="label">Voter turnout in Dispur</div>
+      <div class="source">Urban apathy is measurable, not anecdotal</div>
+    </div>
+    <div class="stat-card">
+      <div class="conf-tag">Verified · ECI 2026</div>
+      <div class="number">96.5<span class="unit">%</span></div>
+      <div class="label">Birsing Jarua (rural) turnout</div>
+      <div class="source">Rural belts saturate; cities lag</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <h4>The Urban Apathy Gap</h4>
+    <div class="chart-sub">Voter turnout, 2026 Assam Assembly · Selected constituencies</div>
+    <div class="bar-chart">
+      <div class="row"><div class="label-cell">Birsing Jarua (rural)</div><div class="bar-track"><div class="bar-fill high" data-w="96.5"></div></div><div class="value-cell">96.5%</div></div>
+      <div class="row"><div class="label-cell">Jaleswar (rural)</div><div class="bar-track"><div class="bar-fill high" data-w="96.3"></div></div><div class="value-cell">96.3%</div></div>
+      <div class="row"><div class="label-cell">Dalgaon (rural)</div><div class="bar-track"><div class="bar-fill high" data-w="95.0"></div></div><div class="value-cell">95.0%</div></div>
+      <div class="row"><div class="label-cell">State Average</div><div class="bar-track"><div class="bar-fill mid" data-w="85.4"></div></div><div class="value-cell">85.4%</div></div>
+      <div class="row"><div class="label-cell">Tinsukia (urban)</div><div class="bar-track"><div class="bar-fill mid" data-w="78.1"></div></div><div class="value-cell">78.1%</div></div>
+      <div class="row"><div class="label-cell">Guwahati Central</div><div class="bar-track"><div class="bar-fill low" data-w="76.1"></div></div><div class="value-cell">76.1%</div></div>
+      <div class="row"><div class="label-cell">Dispur</div><div class="bar-track"><div class="bar-fill low" data-w="75.0"></div></div><div class="value-cell">75.0%</div></div>
+      <div class="row"><div class="label-cell">New Guwahati</div><div class="bar-track"><div class="bar-fill low" data-w="72.4"></div></div><div class="value-cell">72.4%</div></div>
+    </div>
+    <div class="chart-note"><strong>Strategic implication:</strong> The 24-point gap between rural Lower Assam and urban Guwahati is where this campaign lives. The educated, urban segment is precisely the cohort that's measurably under-participating — even at the basic level of voting. Recruitment is the next layer of the same problem.</div>
+  </div>
+
+  <h3 style="font-size: 18px; font-weight: 400; margin: 36px 0 14px;">The audience exists, and is reachable</h3>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="conf-tag">Verified · ECI 2026</div>
+      <div class="number">66.7<span class="unit">L</span></div>
+      <div class="label">Voters aged 20–29 in Assam</div>
+      <div class="source">Roughly 27% of total electorate</div>
+    </div>
+    <div class="stat-card">
+      <div class="conf-tag">Verified · ECI 2026</div>
+      <div class="number">2.50<span class="unit">Cr</span></div>
+      <div class="label">Total registered voters</div>
+      <div class="source">Across 126 Assembly constituencies</div>
+    </div>
+    <div class="stat-card">
+      <div class="conf-tag">Verified · ECI 2026</div>
+      <div class="number">6.4<span class="unit">L</span></div>
+      <div class="label">First-time voters (18–19)</div>
+      <div class="source">The ideologically-formative cohort</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <h4>Digital Reach Among 15–29 Year Olds</h4>
+    <div class="chart-sub">National data, applied as upper-bound benchmark for Assam urban youth</div>
+    <div class="bar-chart">
+      <div class="row"><div class="label-cell">Mobile phone use (urban)</div><div class="bar-track"><div class="bar-fill high" data-w="97.6"></div></div><div class="value-cell">97.6%</div></div>
+      <div class="row"><div class="label-cell">Smartphone ownership (urban)</div><div class="bar-track"><div class="bar-fill high" data-w="97.6"></div></div><div class="value-cell">97.6%</div></div>
+      <div class="row"><div class="label-cell">Internet usage (urban)</div><div class="bar-track"><div class="bar-fill high" data-w="95.7"></div></div><div class="value-cell">95.7%</div></div>
+      <div class="row"><div class="label-cell">Internet usage (rural)</div><div class="bar-track"><div class="bar-fill mid" data-w="92.7"></div></div><div class="value-cell">92.7%</div></div>
+    </div>
+    <div class="chart-note"><strong>Caveat:</strong> These are India-wide NSS 80th Round figures (2025). Northeast network downtime runs ~3× the national average and speeds are ~50% slower (DEF 2023), so functional engagement is lower than these reach figures suggest. The audience is reachable; the format must be lightweight.</div>
+  </div>
+
+  <details class="evidence-drawer">
+    <summary>Source Inventory · click to expand</summary>
+    <div class="body">
+      <ul>
+        <li><strong>ECI 2026 Assembly Election:</strong> Total turnout 85.38% · 2,49,58,139 voters · 126 constituencies · constituency-level turnout breakdown</li>
+        <li><strong>ECI Voter Demographics 2026:</strong> 66,68,455 voters aged 20–29 · 6,42,314 first-time voters (18–19) · 1,24,82,213 male / 1,24,75,583 female</li>
+        <li><strong>NSS 80th Round CMS:T (Jan–Mar 2025):</strong> Mobile, smartphone, and internet usage by age group, urban/rural split</li>
+        <li><strong>Assam State Portal:</strong> Population projection 35.6M by 2026 · 16.93% decadal growth (2001–2011)</li>
+        <li><strong>Census 2011 (latest available):</strong> Urban literacy 88.47% · rural literacy 69.34% · state average 72.19%</li>
+        <li><strong>Digital Empowerment Foundation 2023:</strong> Northeast network downtime 3× national average · 50% slower speeds · &lt;40% women in Assam have ever used internet</li>
+        <li><strong>IAMAI ICUBE 2023:</strong> Northeast among fastest-growing internet user regions (>20% YoY)</li>
+        <li><strong>Pratidin Time Analysis (April 2026):</strong> Constituency-level turnout disparities · "urban apathy" thesis</li>
+      </ul>
+      <p style="margin-top: 14px;"><strong>What's missing and would strengthen v3:</strong> Ward-level (not Assembly-level) turnout data · primary research with the Returned Professional segment · Assam-specific media consumption survey · qualitative interviews with current ward councillors.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ===== STEP 1 ===== -->
+<section class="read-section" id="step1">
+  <div class="step-header">
+    <div class="num">STEP 01</div>
+    <h2>Target Segments</h2>
+  </div>
+  <p class="intro-text">Three distinct psychographic segments — overlapping in education, distinct in life-stage, motivation, and media habits.</p>
+
+  <div class="segment-tabs">
+    <button class="segment-tab active" data-seg="a">A · Returned Professionals</button>
+    <button class="segment-tab" data-seg="b">B · Students & Aspirants</button>
+    <button class="segment-tab" data-seg="c">C · Educated Entrepreneurs</button>
+  </div>
+
+  <div class="segment-panel active" id="seg-a">
+    <div class="segment-card">
+      <span class="priority">★ Priority Segment</span>
+      <h3>The Returned Professional</h3>
+      <p class="descriptor">Assamese professionals who studied or worked outside the state and returned — or are considering returning. The highest-leverage recruits.</p>
+      <div class="attr-grid">
+        <div class="attr"><div class="label">Age Range</div><div class="value">26–38</div></div>
+        <div class="attr"><div class="label">Education</div><div class="value">Postgraduate; often Delhi, Bangalore, Pune, Kolkata, abroad</div></div>
+        <div class="attr"><div class="label">Income</div><div class="value">₹8–25 LPA · IT, consulting, finance, NGOs, journalism</div></div>
+        <div class="attr"><div class="label">Distribution</div><div class="value">Guwahati (Dispur, Beltola, Six Mile, Hatigaon, Zoo Road); pockets in Jorhat, Dibrugarh, Tezpur, Silchar</div></div>
+        <div class="attr"><div class="label">Language</div><div class="value">English-dominant professionally · Assamese at home</div></div>
+        <div class="attr"><div class="label">Digital Literacy</div><div class="value">High · LinkedIn-native · Substack, podcasts, long-form</div></div>
+      </div>
+    </div>
+    <details class="evidence-drawer">
+      <summary>Sizing this segment · the math</summary>
+      <div class="body">
+        <p><strong>Top-down estimate:</strong> Guwahati metropolitan population ≈ 11–12 lakh (Census 2011 + projected growth). Urban Assam graduate-and-above population is roughly 12–15% of urban adults (Census educational level data). Of those, the "studied or worked outside, returned" subset is a much smaller fraction — likely 8–15% of the graduate cohort in Guwahati specifically.</p>
+        <p><strong>Working estimate:</strong> ~15,000–25,000 individuals fitting the Returned Professional definition in Guwahati alone, with another 5,000–10,000 across Jorhat, Dibrugarh, Tezpur, Silchar combined. <span style="color: var(--inferred);">[Strategic Inference]</span></p>
+        <p><strong>Why this number matters:</strong> Even at the low end, recruiting 200 high-quality individuals (≈1% conversion) is more than enough to seed a credible candidate pool across multiple wards. This is not a mass campaign.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="segment-panel" id="seg-b">
+    <div class="segment-card">
+      <h3>University Students & Civil Service Aspirants</h3>
+      <p class="descriptor">Ideologically formative, intellectually engaged, politically uncommitted. Idealism not yet eroded.</p>
+      <div class="attr-grid">
+        <div class="attr"><div class="label">Age Range</div><div class="value">19–26</div></div>
+        <div class="attr"><div class="label">Education</div><div class="value">Cotton, Gauhati, IIT Guwahati, Tezpur, Dibrugarh, NLU Assam</div></div>
+        <div class="attr"><div class="label">Income</div><div class="value">Dependent or ₹0–4 LPA</div></div>
+        <div class="attr"><div class="label">Distribution</div><div class="value">Predominantly urban; meaningful semi-urban contingent in district HQs</div></div>
+        <div class="attr"><div class="label">Language</div><div class="value">English for academic/news · Assamese for emotional contexts</div></div>
+        <div class="attr"><div class="label">Digital Literacy</div><div class="value">Native · Instagram, YouTube, Telegram study groups, X</div></div>
+      </div>
+    </div>
+    <details class="evidence-drawer">
+      <summary>Sizing this segment · the math</summary>
+      <div class="body">
+        <p><strong>Direct data:</strong> 6.42 lakh first-time voters (18–19) and 66.68 lakh voters aged 20–29 in Assam <span style="color: var(--verified);">[Verified · ECI 2026]</span>. Of the 20–29 cohort, urban share is roughly 15–18% based on Assam's overall urbanization rate of ~14% (Census 2011, adjusted upward for youth migration).</p>
+        <p><strong>Working estimate:</strong> ~10–12 lakh urban Assamese aged 18–29. Of these, current-or-recent higher-education enrollment captures perhaps 1.5–2.5 lakh. UPSC/civil services aspirants specifically: an estimated 30,000–50,000 across the state, concentrated in Guwahati's coaching belt. <span style="color: var(--proxy);">[Regional Proxy]</span></p>
+        <p><strong>Why this number matters:</strong> This is the largest reachable segment numerically, but conversion is hardest — career uncertainty makes commitment difficult. Best treated as a long-horizon investment rather than immediate recruitment.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="segment-panel" id="seg-c">
+    <div class="segment-card">
+      <h3>Educated Entrepreneurs & Small Business Operators</h3>
+      <p class="descriptor">Pragmatic, locally rooted, most directly affected by ward-level governance.</p>
+      <div class="attr-grid">
+        <div class="attr"><div class="label">Age Range</div><div class="value">28–45</div></div>
+        <div class="attr"><div class="label">Education</div><div class="value">Graduates · commerce, engineering, hospitality · some MBAs</div></div>
+        <div class="attr"><div class="label">Income</div><div class="value">₹6–30 LPA · highly variable</div></div>
+        <div class="attr"><div class="label">Distribution</div><div class="value">Strong semi-urban — cafés, homestays, agri, EV startups, tourism</div></div>
+        <div class="attr"><div class="label">Language</div><div class="value">Hybrid · English for B2B/digital · Assamese for ops/customers</div></div>
+        <div class="attr"><div class="label">Digital Literacy</div><div class="value">Moderate to high · WhatsApp Business, Instagram, growing LinkedIn</div></div>
+      </div>
+    </div>
+    <details class="evidence-drawer">
+      <summary>Sizing this segment · the math</summary>
+      <div class="body">
+        <p><strong>Indirect estimate:</strong> No clean Assam-specific dataset for "educated entrepreneurs" exists. Working from MSME registrations (Udyam portal: ~3 lakh MSMEs registered in Assam as of 2024) and applying a graduate-owner filter of roughly 25–35%. <span style="color: var(--inferred);">[Strategic Inference]</span></p>
+        <p><strong>Working estimate:</strong> ~75,000–1,00,000 graduate-owned small businesses across Assam. The semi-urban subset (Majuli, Sivasagar, Kaziranga belt, district HQs) likely 30–40% of that.</p>
+        <p><strong>Why this number matters:</strong> Highest stake-in-the-outcome of any segment. Lowest absolute reach effort needed — they're already organized through chambers, trade associations, and tourism networks.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ===== STEP 2 ===== -->
+<section class="read-section" id="step2">
+  <div class="step-header">
+    <div class="num">STEP 02</div>
+    <h2>Psychological & Behavioral Insights</h2>
+  </div>
+  <p class="intro-text">What's keeping these segments out of politics — and what could pull them in.</p>
+
+  <div class="segment-tabs">
+    <button class="segment-tab active" data-psy="a">A · Returned Professionals</button>
+    <button class="segment-tab" data-psy="b">B · Students & Aspirants</button>
+    <button class="segment-tab" data-psy="c">C · Entrepreneurs</button>
+  </div>
+
+  <div class="segment-panel active" id="psy-a">
+    <div class="insight-block"><h4>Current Relationship with Politics</h4><p>Disengaged but not apathetic. They follow politics critically — often through national outlets and X — but view local Assamese politics as a closed ecosystem of dynasties, contractors, and student-union veterans. Many feel guilty about the disengagement.</p></div>
+    <div class="insight-block"><h4>Key Barriers</h4><p>Perception that ward politics is transactional · Fear of compromising professional ethics · No clear "entry pathway" without family connections · Spousal/family resistance · Real opportunity cost against stable careers.</p></div>
+    <div class="insight-block"><h4>Core Motivations & Emotional Drivers</h4><p>Latent obligation toward Assam (sharpened by years outside) · desire for meaning beyond corporate work · frustration with civic dysfunction they directly experience · wanting better for their children. Drivers: <strong>responsibility, quiet pride in Assamese identity, intellectual self-image as problem-solvers.</strong></p></div>
+    <div class="insight-block"><h4>Fears</h4><p>Reputation damage · being labelled "political" · compromising professional credibility · family safety · being co-opted.</p></div>
+    <div class="dual-list">
+      <div class="col reject"><h4>What They Reject</h4><ul>
+        <li>Slogans, exclamation marks, hyperbole</li>
+        <li>Anti-someone, enemies-based politics</li>
+        <li>Bollywood-style emotional manipulation</li>
+        <li>Tokenism ("youth power!" rhetoric)</li>
+        <li>Saviour narratives</li>
+      </ul></div>
+      <div class="col trust"><h4>What Earns Trust</h4><ul>
+        <li>Specificity — named wards, real numbers</li>
+        <li>Acknowledgment of complexity</li>
+        <li>Evidence of internal democracy</li>
+        <li>Visible track record of small wins</li>
+        <li>Peer endorsement from people they respect</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="segment-panel" id="psy-b">
+    <div class="insight-block"><h4>Current Relationship with Politics</h4><p>Highly informed, intellectually engaged, but cynical. AASU's legacy gives Assamese students a baseline familiarity with student-political mobilization — but post-2000s students view that legacy ambivalently.</p></div>
+    <div class="insight-block"><h4>Key Barriers</h4><p>Career uncertainty — UPSC/PSU/private sector preparation absorbs time · Parental disapproval · Confusion between activism and politics · Sense that politics rewards loyalty over merit.</p></div>
+    <div class="insight-block"><h4>Core Motivations & Emotional Drivers</h4><p>Idealism not yet eroded · hunger for early leadership · desire to be intellectually serious about Assam's future · validation from peers and faculty. Drivers: <strong>identity, agency, the appeal of being "early" to something meaningful.</strong></p></div>
+    <div class="insight-block"><h4>Fears</h4><p>Wasting prime years · being used as foot-soldiers · parental disappointment · social media history backfiring.</p></div>
+    <div class="dual-list">
+      <div class="col reject"><h4>What They Reject</h4><ul>
+        <li>Being patronized</li>
+        <li>Empty youth-power rhetoric</li>
+        <li>Anything that smells like a recruitment funnel</li>
+        <li>Performative intellectualism</li>
+      </ul></div>
+      <div class="col trust"><h4>What Earns Trust</h4><ul>
+        <li>Substantive engagement with policy</li>
+        <li>Openness about constraints</li>
+        <li>Mentorship from credible figures</li>
+        <li>Structured roles, not "come to the rally"</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="segment-panel" id="psy-c">
+    <div class="insight-block"><h4>Current Relationship with Politics</h4><p>Deeply transactional and frustrated. They interact with municipal officials, GMC, panchayats, license inspectors regularly. Ward-level dysfunction is a tax on their business. Many are quietly furious.</p></div>
+    <div class="insight-block"><h4>Key Barriers</h4><p>Time — running a business is consuming · Fear of business retaliation from incumbents · Belief that politics will compromise customer relationships across political lines.</p></div>
+    <div class="insight-block"><h4>Core Motivations & Emotional Drivers</h4><p>Tangible local issues that hurt their bottom line · Desire for predictable, rules-based local governance · Networks. Drivers: <strong>pragmatism, problem-solving identity, local pride.</strong></p></div>
+    <div class="insight-block"><h4>Fears</h4><p>Loss of business · being seen as partisan · family safety in semi-urban contexts.</p></div>
+    <div class="dual-list">
+      <div class="col reject"><h4>What They Reject</h4><ul>
+        <li>Ideological purity tests</li>
+        <li>Abstract policy debates</li>
+        <li>Anything that distracts from execution</li>
+      </ul></div>
+      <div class="col trust"><h4>What Earns Trust</h4><ul>
+        <li>Business-like communication</li>
+        <li>ROI on their time</li>
+        <li>Evidence the party can actually fix things</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STEP 3 ===== -->
+<section class="read-section" id="step3">
+  <div class="step-header">
+    <div class="num">STEP 03</div>
+    <h2>Media Consumption</h2>
+  </div>
+  <p class="intro-text">Where each segment actually spends attention — and which formats they trust versus tune out.</p>
+
+  <div class="chart-card">
+    <h4>Indicative Channel Reach by Segment</h4>
+    <div class="chart-sub">Strategic estimates — directional, not measured. Use to prioritize, not allocate.</div>
+    <div class="bar-chart">
+      <div class="row"><div class="label-cell">LinkedIn (Returned Pros)</div><div class="bar-track"><div class="bar-fill high" data-w="85"></div></div><div class="value-cell">High</div></div>
+      <div class="row"><div class="label-cell">Podcasts (Returned Pros)</div><div class="bar-track"><div class="bar-fill high" data-w="70"></div></div><div class="value-cell">High</div></div>
+      <div class="row"><div class="label-cell">Substack/Newsletter (RP)</div><div class="bar-track"><div class="bar-fill mid" data-w="55"></div></div><div class="value-cell">Med</div></div>
+      <div class="row"><div class="label-cell">Instagram (Students)</div><div class="bar-track"><div class="bar-fill high" data-w="92"></div></div><div class="value-cell">High</div></div>
+      <div class="row"><div class="label-cell">YouTube (Students)</div><div class="bar-track"><div class="bar-fill high" data-w="88"></div></div><div class="value-cell">High</div></div>
+      <div class="row"><div class="label-cell">Telegram (Students)</div><div class="bar-track"><div class="bar-fill mid" data-w="65"></div></div><div class="value-cell">Med</div></div>
+      <div class="row"><div class="label-cell">WhatsApp (Entrepreneurs)</div><div class="bar-track"><div class="bar-fill high" data-w="95"></div></div><div class="value-cell">High</div></div>
+      <div class="row"><div class="label-cell">Facebook (Entrepreneurs)</div><div class="bar-track"><div class="bar-fill high" data-w="78"></div></div><div class="value-cell">High</div></div>
+      <div class="row"><div class="label-cell">Instagram (Entrepreneurs)</div><div class="bar-track"><div class="bar-fill mid" data-w="60"></div></div><div class="value-cell">Med</div></div>
+    </div>
+    <div class="chart-note"><strong>Confidence:</strong> <span style="color: var(--inferred);">Strategic Inference</span> — derived from national NSS data (urban 95.7% internet usage 15–29) and IAMAI ICUBE Northeast trend data, applied to segment psychographics. Validate with primary research before media spend.</div>
+  </div>
+
+  <div class="segment-tabs">
+    <button class="segment-tab active" data-med="a">A · Returned Professionals</button>
+    <button class="segment-tab" data-med="b">B · Students & Aspirants</button>
+    <button class="segment-tab" data-med="c">C · Entrepreneurs</button>
+  </div>
+
+  <div class="segment-panel active" id="med-a">
+    <div class="segment-card">
+      <div class="platform-row"><div class="pname">Platforms</div><div class="pval">LinkedIn (primary professional identity) · Instagram (passive) · X for news · WhatsApp (family/college) · Spotify/Apple Podcasts</div></div>
+      <div class="platform-row"><div class="pname">Formats</div><div class="pval">Long-form essays · podcasts (1–2 hr) · explainer YouTube · newsletter writing · documentaries. Actively avoid reels/shorts on serious topics.</div></div>
+      <div class="platform-row"><div class="pname">Time</div><div class="pval">Early morning (7–9 AM commute) · late night (10 PM–midnight)</div></div>
+      <div class="platform-row"><div class="pname">Trust Sources</div><div class="pval">Specific journalists · Assamese intellectuals on X/Substack · IIM/IIT alumni networks · peer recommendation</div></div>
+    </div>
+  </div>
+
+  <div class="segment-panel" id="med-b">
+    <div class="segment-card">
+      <div class="platform-row"><div class="pname">Platforms</div><div class="pval">Instagram (primary) · YouTube (heavy: UPSC, current affairs) · Telegram (study groups) · X · growing LinkedIn</div></div>
+      <div class="platform-row"><div class="pname">Formats</div><div class="pval">YouTube explainers (10–25 min) · Instagram carousels with substance · podcast clips · debate content. Engage with memes but recoil when serious content is meme-ified.</div></div>
+      <div class="platform-row"><div class="pname">Time</div><div class="pval">Late night (11 PM–1 AM peak) · short bursts between study sessions · lunch</div></div>
+      <div class="platform-row"><div class="pname">Trust Sources</div><div class="pval">Educational YouTubers · UPSC mentors · faculty · senior alumni · PrideEast, EastMojo, Assam Tribune digital</div></div>
+    </div>
+  </div>
+
+  <div class="segment-panel" id="med-c">
+    <div class="segment-card">
+      <div class="platform-row"><div class="pname">Platforms</div><div class="pval">WhatsApp (operations + community) · Instagram (business + personal) · Facebook (still strong in semi-urban Assam) · YouTube · LinkedIn growing</div></div>
+      <div class="platform-row"><div class="pname">Formats</div><div class="pval">Short practical videos · case studies · local business news · Facebook Live for community events</div></div>
+      <div class="platform-row"><div class="pname">Time</div><div class="pval">Early morning before opening · late evening after closing</div></div>
+      <div class="platform-row"><div class="pname">Trust Sources</div><div class="pval">Local chambers of commerce · fellow entrepreneurs · regional business journalists · industry-specific WhatsApp groups</div></div>
+    </div>
+  </div>
+
+  <div class="note-box">
+    <strong>Assam-specific note</strong>
+    Facebook retains significantly more weight in Assam (especially semi-urban) than in metro India, well into 2026. WhatsApp groups organized around college batches, hometowns, and professional associations are the <em>real</em> infrastructure of opinion among educated Assamese — more than any public platform.
+  </div>
+</section>
+
+<!-- ===== STEP 4 ===== -->
+<section class="read-section" id="step4">
+  <div class="step-header">
+    <div class="num">STEP 04</div>
+    <h2>Language Strategy</h2>
+  </div>
+  <p class="intro-text">English is the campaign language. Here's how it actually reads to the educated Assamese audience.</p>
+
+  <div class="lang-grid">
+    <div class="lang-card yes"><div class="signal">✓</div><div class="verdict">Signals</div><div class="desc">Credibility, modernity, professional seriousness</div></div>
+    <div class="lang-card maybe"><div class="signal">~</div><div class="verdict">Acceptable</div><div class="desc">Aspiration — but only when culturally grounded</div></div>
+    <div class="lang-card no"><div class="signal">✗</div><div class="verdict">Triggers</div><div class="desc">"Outsider" reflex if zero cultural anchoring</div></div>
+  </div>
+
+  <div class="prose">
+    <p>English in Assam carries a different valence than in, say, Tamil Nadu or Maharashtra. Among the educated, it signals credibility and seriousness. It does <strong>not</strong> strongly signal elitism the way it might in some North Indian contexts; Assamese-medium and English-medium educated classes overlap heavily in cities, and English is genuinely the lingua franca of professional life.</p>
+    <p><strong>However:</strong> English-only with zero cultural grounding triggers the "outsider" reflex. A campaign that reads as if it could have been written for Bangalore will fail. Aspirational, yes; alien, no.</p>
+  </div>
+
+  <div class="insight-block">
+    <h4>Recommended Tone</h4>
+    <p>Intellectually serious but conversational — closer to a thoughtful op-ed than a press release · Sharp, not loud · Plain-spoken, not corporate · Confident, not performative.</p>
+  </div>
+
+  <div class="insight-block">
+    <h4>Hybrid Usage</h4>
+    <p>Use Assamese place names and cultural touchstones (<em>Brahmaputra, bihu, xatra, namghar, gamosa, jaapi</em>) <strong>without over-translation</strong>. Reference specific wards by their local names. Do <strong>not</strong> italicize every Assamese word — italicization signals foreignness.</p>
+  </div>
+</section>
+
+<!-- ===== STEP 5 ===== -->
+<section class="read-section" id="step5">
+  <div class="step-header">
+    <div class="num">STEP 05</div>
+    <h2>Message Strategy</h2>
+  </div>
+
+  <div class="narrative-callout">
+    <div class="label">Core Campaign Narrative</div>
+    <div class="quote">"Politics in Assam doesn't need more critics. It needs the people who've been watching from the sidelines to finally step in — at the ward level, where it actually matters."</div>
+  </div>
+
+  <p class="intro-text">Five messaging pillars. Click any to expand.</p>
+
+  <div class="pillars">
+    <div class="pillar"><div class="pillar-head" onclick="togglePillar(this)"><div class="pillar-num">01</div><div class="pillar-title">The Ward Is Where It Begins</div><div class="pillar-toggle">+</div></div><div class="pillar-body"><h5>Why It Works</h5><p>Educated audiences default to thinking politics = Parliament/Assembly. Reframing the ward as the most consequential and most accessible unit lowers the entry barrier.</p><h5>Example Angles</h5><p>Specific ward-level wins · what ward councillors actually decide · the math of how few votes change outcomes.</p></div></div>
+    <div class="pillar"><div class="pillar-head" onclick="togglePillar(this)"><div class="pillar-num">02</div><div class="pillar-title">Participation Beats Commentary</div><div class="pillar-toggle">+</div></div><div class="pillar-body"><h5>Why It Works</h5><p>This segment is over-represented in online commentary and under-represented in actual political work. There's a quiet shame to be activated — without shaming.</p><h5>Example Angles</h5><p>The asymmetry between informed and active citizens · "You've already done the reading. Now do the work."</p></div></div>
+    <div class="pillar"><div class="pillar-head" onclick="togglePillar(this)"><div class="pillar-num">03</div><div class="pillar-title">A Serious Politics for Serious People</div><div class="pillar-toggle">+</div></div><div class="pillar-body"><h5>Why It Works</h5><p>Directly addresses their fear that politics will compromise their intellectual and ethical standards.</p><h5>Example Angles</h5><p>Internal processes · policy depth · evidence-based decisions · the kinds of people already in the room.</p></div></div>
+    <div class="pillar"><div class="pillar-head" onclick="togglePillar(this)"><div class="pillar-num">04</div><div class="pillar-title">Built Here, For Here</div><div class="pillar-toggle">+</div></div><div class="pillar-body"><h5>Why It Works</h5><p>Counters the "Delhi-style imposed politics" suspicion. Anchors the campaign in Assamese specificity without resorting to identity politics.</p><h5>Example Angles</h5><p>Floods, erosion, tea economy transitions · Brahmaputra management · urban planning failures specific to Guwahati's geography.</p></div></div>
+    <div class="pillar"><div class="pillar-head" onclick="togglePillar(this)"><div class="pillar-num">05</div><div class="pillar-title">Early Is an Advantage</div><div class="pillar-toggle">+</div></div><div class="pillar-body"><h5>Why It Works</h5><p>Frames political entry as career-relevant opportunity rather than sacrifice. The earliness of ward-level work is its appeal.</p><h5>Example Angles</h5><p>Real responsibility at 25 vs. waiting for permission · building a public track record · skills you can't acquire elsewhere.</p></div></div>
+  </div>
+</section>
+
+<!-- ===== STEP 6 ===== -->
+<section class="read-section" id="step6">
+  <div class="step-header">
+    <div class="num">STEP 06</div>
+    <h2>Creative Direction</h2>
+  </div>
+  <div class="insight-block"><h4>Visual Approach</h4><p><strong>Real people, named, with context.</strong> Not stock-photo "youth." <strong>Documentary over cinematic.</strong> Natural light, real locations. <strong>Earth tones</strong> grounded in Assamese visual sensibility (the ochres, terracottas, off-whites of <em>gamosa</em> and <em>muga</em>). <strong>No stock imagery. No raised fists.</strong></p></div>
+  <div class="insight-block"><h4>Mascot or Symbolic Identity</h4><p>A mascot is the wrong instinct. Use a <strong>visual signature system</strong> — a recurring design treatment (a particular grid, ward labelling, portrait style) that becomes recognisable without being a character.</p></div>
+  <div class="insight-block"><h4>Storytelling Modes (in order of effectiveness)</h4><p><strong>1. Personal stories with specificity.</strong> One person, one ward, one problem.<br><strong>2. Intellectual provocation.</strong> Real positions on real Assam issues.<br><strong>3. Problem-solution.</strong> Particularly for entrepreneurs.<br><strong>4. Challenge-based.</strong> "30-day ward immersion" beats "join us."</p></div>
+</section>
+
+<!-- ===== STEP 7 ===== -->
+<section class="read-section" id="step7">
+  <div class="step-header">
+    <div class="num">STEP 07</div>
+    <h2>Risks & Mistakes to Avoid</h2>
+  </div>
+  <div class="risk-grid">
+    <div class="risk"><div class="icon">✕</div><h4>Messaging Mistakes</h4><ul>
+      <li>Hyperbole and exclamation-mark politics</li>
+      <li>Generic "youth empowerment" language</li>
+      <li>Anti-someone framing</li>
+      <li>Overpromising at ward level</li>
+      <li>"Change-makers / disruptors" vocabulary</li>
+    </ul></div>
+    <div class="risk"><div class="icon">⚠</div><h4>Cultural Sensitivities</h4><ul>
+      <li>CAA / NRC / "indigenous" — focus on governance</li>
+      <li>AASU's legacy: don't co-opt, don't dismiss</li>
+      <li>Brahmaputra Valley vs. Barak Valley balance</li>
+      <li>Tribal / non-tribal, hills / plains distinctions</li>
+      <li>Floods and erosion: not abstract issues</li>
+    </ul></div>
+    <div class="risk"><div class="icon">⌘</div><h4>Misuse of English</h4><ul>
+      <li>Don't use English to talk down</li>
+      <li>No jargon, MBA-speak, or NGO-speak</li>
+      <li>Don't translate from Hindi/Assamese drafts</li>
+      <li>Be quieter than competitors — quieter signals confidence</li>
+    </ul></div>
+    <div class="risk"><div class="icon">↯</div><h4>"Delhi-style" Mistakes</h4><ul>
+      <li>National templates dropped onto Assam</li>
+      <li>Bollywood-inflected emotional appeals</li>
+      <li>Hindi loanwords ("netas," "junta")</li>
+      <li>Treating Assam as uniform "Northeast"</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ===== STEP 8 ===== -->
+<section class="read-section" id="step8">
+  <div class="step-header">
+    <div class="num">STEP 08</div>
+    <h2>Campaign Architecture</h2>
+  </div>
+  <div class="arch-table">
+    <div class="arch-row"><div class="key">Primary Segment</div><div class="val">Returned professionals — highest leverage, highest credibility halo</div></div>
+    <div class="arch-row"><div class="key">Secondary Segments</div><div class="val">Students/aspirants · educated entrepreneurs</div></div>
+    <div class="arch-row"><div class="key">Tone</div><div class="val">Intelligent · plainspoken · quietly confident · rooted</div></div>
+    <div class="arch-row"><div class="key">Language</div><div class="val">English-primary, with un-italicised Assamese cultural specificity</div></div>
+    <div class="arch-row"><div class="key">Visual Register</div><div class="val">Documentary · named-people · restrained · earth-toned</div></div>
+    <div class="arch-row"><div class="key">Channels (priority)</div><div class="val">LinkedIn · long-form newsletter · Instagram (carousels, 1–3 min videos) · targeted YouTube · WhatsApp networks · Facebook (semi-urban) · X for amplification</div></div>
+    <div class="arch-row"><div class="key">Storytelling Mode</div><div class="val">Specificity over symbolism. One person, one ward, one problem.</div></div>
+    <div class="arch-row"><div class="key">Conversion Mechanic</div><div class="val">Structured entry pathways — ward immersion, councillor shadowing, policy fellowships</div></div>
+    <div class="arch-row"><div class="key">Success Metric</div><div class="val">Not virality. A small number of high-quality, credible recruits.</div></div>
+  </div>
+
+  <div class="final-callout">
+    <div class="label">The Single Most Important Strategic Instruction</div>
+    <p>Treat this audience as smarter than the campaign. Every piece of creative should be reviewable by a 32-year-old IIT Guwahati alumnus working in Bangalore who's home for <em>Bihu</em>, and they should think: <em>this is finally serious. Maybe I should look into it.</em></p>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- PERSONA BUILDER                               -->
+<!-- ============================================ -->
+<section class="tools-section" id="persona-builder">
+  <div class="step-header">
+    <div class="num">TOOL · ◆</div>
+    <h2>Persona Builder</h2>
+  </div>
+  <div class="tool-intro">
+    <h3>Build a target persona by dragging attributes</h3>
+    <p>Drag attribute pills onto the canvas to compose a working persona. The canvas auto-generates a written profile, suggested messaging angles, and a "what to avoid" list — based on the strategic intelligence in the doc above. Useful as a creative brief input or a pre-shoot reference for the agency team.</p>
+  </div>
+
+  <div class="persona-builder">
+    <div class="attr-kit">
+      <h4>Attribute Kit</h4>
+
+      <div class="attr-category">
+        <div class="cat-label">Life Stage</div>
+        <div class="attr-pills">
+          <div class="attr-pill" draggable="true" data-cat="lifestage" data-val="early-career">Early-career (22–28)</div>
+          <div class="attr-pill" draggable="true" data-cat="lifestage" data-val="mid-career">Mid-career (28–38)</div>
+          <div class="attr-pill" draggable="true" data-cat="lifestage" data-val="established">Established (38–48)</div>
+          <div class="attr-pill" draggable="true" data-cat="lifestage" data-val="student">Student / Aspirant</div>
+        </div>
+      </div>
+
+      <div class="attr-category">
+        <div class="cat-label">Profession</div>
+        <div class="attr-pills">
+          <div class="attr-pill" draggable="true" data-cat="profession" data-val="tech">Tech / IT</div>
+          <div class="attr-pill" draggable="true" data-cat="profession" data-val="finance">Finance / Consulting</div>
+          <div class="attr-pill" draggable="true" data-cat="profession" data-val="ngo">NGO / Development</div>
+          <div class="attr-pill" draggable="true" data-cat="profession" data-val="journalism">Journalism / Media</div>
+          <div class="attr-pill" draggable="true" data-cat="profession" data-val="entrepreneur">Entrepreneur / SME owner</div>
+          <div class="attr-pill" draggable="true" data-cat="profession" data-val="academic">Academic / Researcher</div>
+          <div class="attr-pill" draggable="true" data-cat="profession" data-val="upsc">UPSC / Civil services aspirant</div>
+        </div>
+      </div>
+
+      <div class="attr-category">
+        <div class="cat-label">Geography</div>
+        <div class="attr-pills">
+          <div class="attr-pill" draggable="true" data-cat="geography" data-val="guwahati">Guwahati urban</div>
+          <div class="attr-pill" draggable="true" data-cat="geography" data-val="returned">Returned from outside</div>
+          <div class="attr-pill" draggable="true" data-cat="geography" data-val="district">District HQ (Jorhat / Dibrugarh / Tezpur)</div>
+          <div class="attr-pill" draggable="true" data-cat="geography" data-val="semiurban">Semi-urban / small town</div>
+          <div class="attr-pill" draggable="true" data-cat="geography" data-val="silchar">Barak Valley / Silchar</div>
+        </div>
+      </div>
+
+      <div class="attr-category">
+        <div class="cat-label">Core Motivation</div>
+        <div class="attr-pills">
+          <div class="attr-pill" draggable="true" data-cat="motivation" data-val="responsibility">Latent obligation to Assam</div>
+          <div class="attr-pill" draggable="true" data-cat="motivation" data-val="meaning">Meaning beyond career</div>
+          <div class="attr-pill" draggable="true" data-cat="motivation" data-val="frustration">Civic frustration</div>
+          <div class="attr-pill" draggable="true" data-cat="motivation" data-val="impact">Local tangible impact</div>
+          <div class="attr-pill" draggable="true" data-cat="motivation" data-val="leadership">Early leadership opportunity</div>
+          <div class="attr-pill" draggable="true" data-cat="motivation" data-val="business">Business environment fix</div>
+        </div>
+      </div>
+
+      <div class="attr-category">
+        <div class="cat-label">Primary Fear</div>
+        <div class="attr-pills">
+          <div class="attr-pill" draggable="true" data-cat="fear" data-val="reputation">Reputation damage</div>
+          <div class="attr-pill" draggable="true" data-cat="fear" data-val="cooption">Being co-opted</div>
+          <div class="attr-pill" draggable="true" data-cat="fear" data-val="time">Time / opportunity cost</div>
+          <div class="attr-pill" draggable="true" data-cat="fear" data-val="family">Family disapproval</div>
+          <div class="attr-pill" draggable="true" data-cat="fear" data-val="retaliation">Business retaliation</div>
+          <div class="attr-pill" draggable="true" data-cat="fear" data-val="footsoldier">Being a foot-soldier</div>
+        </div>
+      </div>
+
+      <div class="attr-category">
+        <div class="cat-label">Primary Channel</div>
+        <div class="attr-pills">
+          <div class="attr-pill" draggable="true" data-cat="channel" data-val="linkedin">LinkedIn</div>
+          <div class="attr-pill" draggable="true" data-cat="channel" data-val="instagram">Instagram</div>
+          <div class="attr-pill" draggable="true" data-cat="channel" data-val="youtube">YouTube</div>
+          <div class="attr-pill" draggable="true" data-cat="channel" data-val="podcast">Podcasts</div>
+          <div class="attr-pill" draggable="true" data-cat="channel" data-val="whatsapp">WhatsApp networks</div>
+          <div class="attr-pill" draggable="true" data-cat="channel" data-val="facebook">Facebook</div>
+          <div class="attr-pill" draggable="true" data-cat="channel" data-val="newsletter">Newsletter / Substack</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="persona-canvas">
+      <h4>Persona Canvas</h4>
+      <input type="text" class="persona-name-input" placeholder="Persona name (e.g., Rituraj K.)" id="persona-name">
+
+      <div class="drop-zone" id="drop-zone">
+        <div class="placeholder">Drag attributes here to compose</div>
+      </div>
+
+      <div class="persona-output" id="persona-output" style="display:none;">
+        <h5>Profile</h5>
+        <p id="output-profile"></p>
+
+        <h5>Messaging Angles That Work</h5>
+        <ul id="output-angles"></ul>
+
+        <h5>What to Avoid</h5>
+        <ul id="output-avoid"></ul>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn primary" onclick="exportPersona()">Export</button>
+        <button class="btn" onclick="resetPersona()">Reset</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================ -->
+<!-- ARCHETYPE IDENTIFIER                          -->
+<!-- ============================================ -->
+<section class="tools-section" id="archetype-tool">
+  <div class="step-header">
+    <div class="num">TOOL · ◇</div>
+    <h2>Archetype Identifier</h2>
+  </div>
+  <div class="tool-intro">
+    <h3>Map the party's positioning to a brand archetype</h3>
+    <p>Eight forced-choice questions calibrate where the party (or a specific candidate / chapter) sits across four archetype axes relevant to political positioning: Sage, Citizen, Caregiver, and Hero. The output includes voice guidelines, sample copy, and which Step 5 messaging pillars to lean into.</p>
+  </div>
+
+  <div class="archetype-tool" id="archetype-quiz">
+    <div class="arch-progress" id="arch-progress"></div>
+    <div id="arch-question-area"></div>
+    <div class="arch-controls">
+      <span id="arch-counter">Question 1 of 8</span>
+      <a onclick="resetArchetype()" id="arch-reset" style="display:none;">Restart</a>
+    </div>
+  </div>
+
+  <div class="archetype-tool arch-result" id="arch-result-pane">
+    <div class="arch-result-header">
+      <div class="label">Your party archetype</div>
+      <h3 id="result-name">—</h3>
+      <div class="subtitle" id="result-tagline">—</div>
+    </div>
+
+    <div class="arch-spectrum" id="arch-spectrum"></div>
+
+    <div class="arch-result-block">
+      <h5>Voice Guidelines</h5>
+      <div id="result-voice"></div>
+    </div>
+
+    <div class="arch-result-block">
+      <h5>Sample Copy in This Voice</h5>
+      <div class="arch-copy-sample" id="result-sample">—</div>
+    </div>
+
+    <div class="arch-result-block">
+      <h5>Lean into These Messaging Pillars</h5>
+      <ul id="result-pillars"></ul>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn primary" onclick="resetArchetype()">Try a different path</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>Assam Ward-Level Recruitment Strategy · v2 Research Workbench</div>
+  <div>For internal review</div>
+</footer>
+
+</main>
+</div>
+
+<script>
+/* ============================================ */
+/* MODE TOGGLE                                  */
+/* ============================================ */
+document.querySelectorAll('.mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const mode = btn.dataset.mode;
+    document.body.className = '';
+    if (mode === 'read') document.body.classList.add('read-only');
+    else if (mode === 'tools') document.body.classList.add('tools-only');
+  });
+});
+
+/* ============================================ */
+/* TAB SWITCHING                                */
+/* ============================================ */
+document.querySelectorAll('.segment-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const seg = btn.dataset.seg || btn.dataset.psy || btn.dataset.med;
+    const prefix = btn.dataset.seg ? 'seg' : btn.dataset.psy ? 'psy' : 'med';
+    const parent = btn.closest('section');
+    parent.querySelectorAll('.segment-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    parent.querySelectorAll('.segment-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById(`${prefix}-${seg}`).classList.add('active');
+  });
+});
+
+function togglePillar(el) { el.parentElement.classList.toggle('open'); }
+
+/* ============================================ */
+/* SCROLL NAV                                   */
+/* ============================================ */
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav a');
+function updateActiveNav() {
+  let current = 'overview';
+  const scrollPos = window.scrollY + 100;
+  sections.forEach(sec => { if (sec.offsetTop <= scrollPos) current = sec.id; });
+  navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${current}`));
+}
+window.addEventListener('scroll', updateActiveNav);
+
+/* ============================================ */
+/* BAR CHART ANIMATIONS                         */
+/* ============================================ */
+function animateBars() {
+  document.querySelectorAll('.bar-fill').forEach(bar => {
+    const w = bar.dataset.w;
+    if (w) setTimeout(() => bar.style.width = w + '%', 100);
+  });
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.bar-fill').forEach(bar => {
+        const w = bar.dataset.w;
+        if (w) bar.style.width = w + '%';
+      });
+    }
+  });
+}, { threshold: 0.2 });
+document.querySelectorAll('.bar-chart, .arch-spectrum').forEach(el => observer.observe(el));
+
+/* ============================================ */
+/* PERSONA BUILDER                              */
+/* ============================================ */
+let personaState = {};
+
+const dropZone = document.getElementById('drop-zone');
+const pills = document.querySelectorAll('.attr-pill');
+
+pills.forEach(pill => {
+  pill.addEventListener('dragstart', (e) => {
+    pill.classList.add('dragging');
+    e.dataTransfer.setData('cat', pill.dataset.cat);
+    e.dataTransfer.setData('val', pill.dataset.val);
+    e.dataTransfer.setData('text', pill.textContent);
+  });
+  pill.addEventListener('dragend', () => pill.classList.remove('dragging'));
+  // Click-to-add as accessibility fallback
+  pill.addEventListener('click', () => {
+    addAttribute(pill.dataset.cat, pill.dataset.val, pill.textContent);
+  });
+});
+
+dropZone.addEventListener('dragover', (e) => {
+  e.preventDefault();
+  dropZone.classList.add('drag-over');
+});
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', (e) => {
+  e.preventDefault();
+  dropZone.classList.remove('drag-over');
+  const cat = e.dataTransfer.getData('cat');
+  const val = e.dataTransfer.getData('val');
+  const txt = e.dataTransfer.getData('text');
+  addAttribute(cat, val, txt);
+});
+
+function addAttribute(cat, val, txt) {
+  if (!cat) return;
+  personaState[cat] = { val, txt };
+  renderPersona();
+}
+
+function removeAttribute(cat) {
+  delete personaState[cat];
+  renderPersona();
+}
+
+function renderPersona() {
+  const categories = ['lifestage', 'profession', 'geography', 'motivation', 'fear', 'channel'];
+  const labels = {
+    lifestage: 'Life Stage', profession: 'Profession', geography: 'Geography',
+    motivation: 'Motivation', fear: 'Fear', channel: 'Channel'
+  };
+  let html = '';
+  let hasAny = false;
+  categories.forEach(cat => {
+    if (personaState[cat]) {
+      hasAny = true;
+      html += `<div class="group"><div class="group-label">${labels[cat]}</div><div class="pill">${personaState[cat].txt}<span class="x" onclick="removeAttribute('${cat}')">×</span></div></div>`;
+    }
+  });
+  if (!hasAny) {
+    dropZone.innerHTML = '<div class="placeholder">Drag attributes here to compose</div>';
+    document.getElementById('persona-output').style.display = 'none';
+  } else {
+    dropZone.innerHTML = html;
+    generateOutput();
+  }
+}
+
+function generateOutput() {
+  const out = document.getElementById('persona-output');
+  out.style.display = 'block';
+  const name = document.getElementById('persona-name').value || 'This persona';
+
+  // Profile generator
+  const lifestageMap = {
+    'early-career': 'in their early career',
+    'mid-career': 'mid-career and settled',
+    'established': 'established and senior',
+    'student': 'a student or aspirant'
+  };
+  const professionMap = {
+    'tech': 'works in tech',
+    'finance': 'works in finance or consulting',
+    'ngo': 'works in the development sector',
+    'journalism': 'is in journalism or media',
+    'entrepreneur': 'runs their own business',
+    'academic': 'is an academic',
+    'upsc': 'is preparing for civil services'
+  };
+  const geoMap = {
+    'guwahati': 'lives in Guwahati',
+    'returned': 'recently returned to Assam after years outside',
+    'district': 'is based in a district headquarters town',
+    'semiurban': 'is in a semi-urban area',
+    'silchar': 'is from the Barak Valley'
+  };
+  const motivationMap = {
+    'responsibility': 'driven by a quiet sense of obligation to Assam',
+    'meaning': 'seeking meaning beyond their professional life',
+    'frustration': 'frustrated by visible civic dysfunction',
+    'impact': 'looking for tangible local impact',
+    'leadership': 'wants early leadership responsibility',
+    'business': 'wants the local business environment fixed'
+  };
+  const fearMap = {
+    'reputation': 'protective of their professional reputation',
+    'cooption': 'wary of being co-opted',
+    'time': 'concerned about time and opportunity cost',
+    'family': 'navigating family disapproval',
+    'retaliation': 'wary of business retaliation',
+    'footsoldier': 'unwilling to be a foot-soldier'
+  };
+
+  const parts = [];
+  if (personaState.lifestage) parts.push(name + ' is ' + (lifestageMap[personaState.lifestage.val] || ''));
+  if (personaState.profession) parts.push((parts.length ? 'and ' : name + ' ') + professionMap[personaState.profession.val]);
+  if (personaState.geography) parts.push(geoMap[personaState.geography.val]);
+  if (personaState.motivation) parts.push('They are ' + motivationMap[personaState.motivation.val]);
+  if (personaState.fear) parts.push('but ' + fearMap[personaState.fear.val]);
+  if (personaState.channel) parts.push('Reachable primarily on ' + personaState.channel.txt);
+
+  document.getElementById('output-profile').textContent = parts.join('. ') + '.';
+
+  // Messaging angles
+  const angleMap = {
+    'returned': 'Lead with the "you came back for a reason" framing — make the return itself the through-line',
+    'frustration': 'Open with the specific civic problem, not the political solution',
+    'meaning': 'Position political work as the missing piece, not an addition',
+    'leadership': 'Emphasize real responsibility, real authority, real budget — not "youth wing" symbolism',
+    'business': 'Use entrepreneur language — ROI, predictability, rules-based governance',
+    'impact': 'Show before-and-after of one specific ward problem',
+    'tech': 'Use data, named numbers, and systems thinking — they will recognize and trust this',
+    'finance': 'Frame as portfolio diversification of life — strategic, not sacrificial',
+    'journalism': 'Acknowledge the cynicism honestly before making the case',
+    'entrepreneur': 'WhatsApp-first, voice notes, peer-to-peer — never broadcast tone',
+    'upsc': 'Connect ward work to long-term career capital they care about',
+    'linkedin': 'Long-form posts with a thesis — not announcements',
+    'podcast': 'Sponsor or place guests on existing trusted podcasts; do not launch your own first',
+    'whatsapp': 'Operate through trusted hub-people, not broadcast lists'
+  };
+  const angles = [];
+  ['motivation', 'profession', 'geography', 'channel'].forEach(cat => {
+    if (personaState[cat] && angleMap[personaState[cat].val]) angles.push(angleMap[personaState[cat].val]);
+  });
+  if (angles.length === 0) angles.push('Add more attributes to generate specific angles');
+  document.getElementById('output-angles').innerHTML = angles.map(a => `<li>${a}</li>`).join('');
+
+  // What to avoid
+  const avoidMap = {
+    'reputation': 'Any visual that makes them look like a typical "political worker" — flag-waving, party-colored backdrops',
+    'cooption': 'Vague language about "alignment" or "values" — they hear it as a trap',
+    'time': 'Open-ended commitments. Lead with bounded asks (a single weekend, a defined fellowship)',
+    'family': 'Public-facing recruitment that creates household visibility too early',
+    'footsoldier': 'Language about "rallying," "showing up in numbers," or "the cadre"',
+    'retaliation': 'Public endorsement requests; offer private participation pathways',
+    'returned': 'Anything that sounds like Bangalore/Delhi imported into Assam',
+    'tech': 'Sloganeering — they will pattern-match it as marketing and disengage',
+    'finance': 'Emotional manipulation; use evidence and outcomes',
+    'upsc': 'Anything that competes with their study time visibly',
+    'student': 'Recruitment-funnel language; treat as long-horizon investment'
+  };
+  const avoids = [];
+  ['fear', 'profession', 'geography', 'lifestage'].forEach(cat => {
+    if (personaState[cat] && avoidMap[personaState[cat].val]) avoids.push(avoidMap[personaState[cat].val]);
+  });
+  if (avoids.length === 0) avoids.push('Add a Fear or Profession attribute to generate avoidance guidance');
+  document.getElementById('output-avoid').innerHTML = avoids.map(a => `<li>${a}</li>`).join('');
+}
+
+document.getElementById('persona-name').addEventListener('input', () => {
+  if (Object.keys(personaState).length > 0) generateOutput();
+});
+
+function resetPersona() {
+  personaState = {};
+  document.getElementById('persona-name').value = '';
+  renderPersona();
+}
+
+function exportPersona() {
+  const name = document.getElementById('persona-name').value || 'Persona';
+  const profile = document.getElementById('output-profile').textContent;
+  const angles = Array.from(document.querySelectorAll('#output-angles li')).map(l => '- ' + l.textContent).join('\n');
+  const avoids = Array.from(document.querySelectorAll('#output-avoid li')).map(l => '- ' + l.textContent).join('\n');
+  const text = `PERSONA: ${name}\n\nPROFILE\n${profile}\n\nMESSAGING ANGLES\n${angles}\n\nAVOID\n${avoids}\n\n— Generated from Assam Ward-Level Recruitment Strategy v2`;
+  const blob = new Blob([text], { type: 'text/plain' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name.toLowerCase().replace(/\s+/g, '-') + '-persona.txt';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ============================================ */
+/* ARCHETYPE IDENTIFIER                          */
+/* ============================================ */
+const archQuestions = [
+  {
+    q: "When someone joins, what's the most important thing they bring?",
+    options: [
+      { text: "Sharp thinking and analytical depth", scores: { sage: 3, hero: 1 } },
+      { text: "Genuine connection to their community", scores: { citizen: 3, caregiver: 1 } },
+      { text: "Care for people who've been ignored", scores: { caregiver: 3, citizen: 1 } },
+      { text: "Drive to fix what's broken, fast", scores: { hero: 3, sage: 1 } }
+    ]
+  },
+  {
+    q: "How should the party talk about its opponents?",
+    options: [
+      { text: "Acknowledge complexity; avoid attack", scores: { sage: 3, citizen: 1 } },
+      { text: "Focus on the people they've failed", scores: { caregiver: 3, citizen: 1 } },
+      { text: "Name what's wrong, name what we'd do differently", scores: { citizen: 2, hero: 2 } },
+      { text: "Confront directly, expose patterns", scores: { hero: 3, sage: 1 } }
+    ]
+  },
+  {
+    q: "What kind of victory matters most?",
+    options: [
+      { text: "Better policy, better thinking institutionalized", scores: { sage: 3, citizen: 1 } },
+      { text: "Visible community participation that lasts", scores: { citizen: 3, caregiver: 1 } },
+      { text: "People who were suffering, no longer suffering", scores: { caregiver: 3, hero: 1 } },
+      { text: "A specific dysfunction definitively ended", scores: { hero: 3, citizen: 1 } }
+    ]
+  },
+  {
+    q: "If the campaign had to choose one virtue to be known for…",
+    options: [
+      { text: "Wisdom", scores: { sage: 3 } },
+      { text: "Belonging", scores: { citizen: 3 } },
+      { text: "Compassion", scores: { caregiver: 3 } },
+      { text: "Courage", scores: { hero: 3 } }
+    ]
+  },
+  {
+    q: "Pick the closest reference point for the campaign's tone:",
+    options: [
+      { text: "A serious longform magazine — The Caravan, EPW", scores: { sage: 3, citizen: 1 } },
+      { text: "A neighborhood association meeting that actually works", scores: { citizen: 3, caregiver: 1 } },
+      { text: "A trusted family doctor's quiet competence", scores: { caregiver: 3, sage: 1 } },
+      { text: "A reformer's open letter — direct, urgent, personal", scores: { hero: 3, citizen: 1 } }
+    ]
+  },
+  {
+    q: "What's the right response to skepticism from the audience?",
+    options: [
+      { text: "Engage it. Skepticism well-handled becomes trust.", scores: { sage: 3, hero: 1 } },
+      { text: "Show, don't tell. Let the work speak.", scores: { citizen: 2, caregiver: 2 } },
+      { text: "Acknowledge their pain first", scores: { caregiver: 3, citizen: 1 } },
+      { text: "Match it with conviction. Half-measures lose.", scores: { hero: 3, sage: 1 } }
+    ]
+  },
+  {
+    q: "Which storytelling mode feels most natural?",
+    options: [
+      { text: "Essays and intellectual provocation", scores: { sage: 3 } },
+      { text: "Profiles of regular people doing the work", scores: { citizen: 3, caregiver: 1 } },
+      { text: "Case studies of people helped", scores: { caregiver: 3, citizen: 1 } },
+      { text: "Before-and-after of problems solved", scores: { hero: 3, citizen: 1 } }
+    ]
+  },
+  {
+    q: "If the party only had one promise it could keep, it would be:",
+    options: [
+      { text: "Honest, evidence-based decisions", scores: { sage: 3, citizen: 1 } },
+      { text: "Real participation, real voice", scores: { citizen: 3 } },
+      { text: "No one in this ward gets left behind", scores: { caregiver: 3 } },
+      { text: "We will fix the things that are broken", scores: { hero: 3 } }
+    ]
+  }
+];
+
+const archetypes = {
+  sage: {
+    name: "The Sage",
+    tagline: "Politics as serious thinking, applied.",
+    voice: "<p>Calm, intellectually rigorous, never raises its voice. Treats the audience as peers in inquiry. References evidence, acknowledges complexity, and resists both populism and easy answers. Closer to a trusted columnist than a candidate.</p><p><strong>Vocabulary:</strong> measured · considered · evidence · long-term · structural · trade-offs.<br><strong>Avoids:</strong> superlatives, certainty without basis, rhetorical questions, dramatic punctuation.</p>",
+    sample: "We've spent six months looking at three years of GMC drainage records. The picture isn't simple. But here's what's actually fixable, and here's what we'd do first. Read it, push back if we're wrong.",
+    pillars: ["A Serious Politics for Serious People", "Built Here, For Here", "Participation Beats Commentary"]
+  },
+  citizen: {
+    name: "The Citizen / Everyman",
+    tagline: "Politics as something we do together, not something done to us.",
+    voice: "<p>Plain, neighborly, grounded. Speaks as one of the people, not above them. Emphasizes 'we' more than 'I' or 'you.' Uses local references naturally and avoids both elite signaling and populist flattery.</p><p><strong>Vocabulary:</strong> our ward · together · neighbors · ordinary · honest work.<br><strong>Avoids:</strong> heroic framing, jargon, anything that creates distance from the audience.</p>",
+    sample: "This is our ward. The drainage at the corner of Chandmari has been broken for three monsoons. We knocked on every door on this street. Forty-two of us are doing something about it. Walk with us on Saturday.",
+    pillars: ["The Ward Is Where It Begins", "Built Here, For Here", "Early Is an Advantage"]
+  },
+  caregiver: {
+    name: "The Caregiver",
+    tagline: "Politics as showing up for people no one is showing up for.",
+    voice: "<p>Warm, attentive, focused on those most affected. Leads with the human consequence of policy, not the policy itself. Empathetic without being sentimental; serious without being cold.</p><p><strong>Vocabulary:</strong> protect · support · listen · responsibility · for those who·<br><strong>Avoids:</strong> abstraction, statistics without faces, victory rhetoric.</p>",
+    sample: "Three families on Hatigaon Road lost their ground floors again this monsoon. Not the first time. We've been to all three this week. This is not a campaign issue. It's a ward councillor's job, and right now no one is doing it.",
+    pillars: ["The Ward Is Where It Begins", "Built Here, For Here", "Participation Beats Commentary"]
+  },
+  hero: {
+    name: "The Hero / Reformer",
+    tagline: "Politics as the courage to fix what others won't.",
+    voice: "<p>Direct, urgent, focused on action and outcome. Not aggressive — but unwilling to be vague. Names the problem, names the path, takes responsibility. Suits a candidate or chapter that wants to be recognized for what it changed, not what it said.</p><p><strong>Vocabulary:</strong> concrete · solve · accountable · within ninety days · we will.<br><strong>Avoids:</strong> rhetorical attack, exaggeration, 'change-maker' clichés.</p>",
+    sample: "Six things in this ward have been broken for over a decade. We've published the list with names, dates, and what each will cost to fix. We're not promising everything. We're promising these six. Hold us to it.",
+    pillars: ["A Serious Politics for Serious People", "Early Is an Advantage", "Participation Beats Commentary"]
+  }
+};
+
+let archScores = { sage: 0, citizen: 0, caregiver: 0, hero: 0 };
+let archCurrent = 0;
+
+function renderArchQuestion() {
+  const q = archQuestions[archCurrent];
+  const area = document.getElementById('arch-question-area');
+  area.innerHTML = `
+    <div class="arch-question">
+      <div class="arch-q-num">Question ${archCurrent + 1}</div>
+      <div class="arch-q-text">${q.q}</div>
+      <div class="arch-options">
+        ${q.options.map((o, i) => `<button class="arch-option" onclick="answerArch(${i})">${o.text}</button>`).join('')}
+      </div>
+    </div>
+  `;
+  document.getElementById('arch-counter').textContent = `Question ${archCurrent + 1} of ${archQuestions.length}`;
+  document.getElementById('arch-reset').style.display = archCurrent > 0 ? 'inline' : 'none';
+  renderArchProgress();
+}
+
+function renderArchProgress() {
+  const bar = document.getElementById('arch-progress');
+  bar.innerHTML = archQuestions.map((_, i) => `<div class="seg ${i < archCurrent ? 'done' : ''}"></div>`).join('');
+}
+
+function answerArch(idx) {
+  const q = archQuestions[archCurrent];
+  const scores = q.options[idx].scores;
+  Object.keys(scores).forEach(k => archScores[k] += scores[k]);
+  archCurrent++;
+  if (archCurrent >= archQuestions.length) showArchResult();
+  else renderArchQuestion();
+}
+
+function showArchResult() {
+  document.getElementById('archetype-quiz').style.display = 'none';
+  const result = document.getElementById('arch-result-pane');
+  result.classList.add('show');
+
+  const winner = Object.keys(archScores).reduce((a, b) => archScores[a] > archScores[b] ? a : b);
+  const arch = archetypes[winner];
+  document.getElementById('result-name').textContent = arch.name;
+  document.getElementById('result-tagline').textContent = arch.tagline;
+  document.getElementById('result-voice').innerHTML = arch.voice;
+  document.getElementById('result-sample').textContent = '"' + arch.sample + '"';
+  document.getElementById('result-pillars').innerHTML = arch.pillars.map(p => `<li>${p}</li>`).join('');
+
+  // Spectrum
+  const max = Math.max(...Object.values(archScores));
+  const labels = { sage: 'Sage', citizen: 'Citizen', caregiver: 'Caregiver', hero: 'Hero' };
+  const spectrum = document.getElementById('arch-spectrum');
+  spectrum.innerHTML = Object.keys(archetypes).map(k => {
+    const pct = max > 0 ? (archScores[k] / max * 100) : 0;
+    return `<div class="arch-spectrum-row">
+      <div class="arch-spectrum-label">${labels[k]}</div>
+      <div class="arch-spectrum-bar"><div class="arch-spectrum-fill ${k === winner ? 'winner' : ''}" style="width: 0%;" data-w="${pct}"></div></div>
+      <div class="arch-spectrum-value">${archScores[k]}</div>
+    </div>`;
+  }).join('');
+  setTimeout(() => {
+    document.querySelectorAll('#arch-spectrum .arch-spectrum-fill').forEach(b => b.style.width = b.dataset.w + '%');
+  }, 100);
+}
+
+function resetArchetype() {
+  archScores = { sage: 0, citizen: 0, caregiver: 0, hero: 0 };
+  archCurrent = 0;
+  document.getElementById('archetype-quiz').style.display = 'block';
+  document.getElementById('arch-result-pane').classList.remove('show');
+  renderArchQuestion();
+}
+
+renderArchQuestion();
+</script>
+
+</body>
+</html>
